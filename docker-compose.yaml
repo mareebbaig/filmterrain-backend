@@ -1,0 +1,36 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: postgres17-db
+    environment:
+      POSTGRES_DB: filmterrain
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - springboot-net
+
+  app:
+    image: filmterrain-backend:0.0.1
+    container_name: filmterrain-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/filmterrain
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - springboot-net
+
+volumes:
+  db_data:
+
+networks:
+  springboot-net:
+    driver: bridge
