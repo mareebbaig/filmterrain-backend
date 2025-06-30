@@ -1,0 +1,48 @@
+package com.filmterrain.app.service;
+
+import com.filmterrain.app.dto.LocationResponseDto;
+import com.filmterrain.app.model.FilmingLocation;
+import com.filmterrain.app.repository.FilmingLocationRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class FilmingLocationService {
+
+    private final FilmingLocationRepository filmingLocationRepository;
+
+    public FilmingLocationService(FilmingLocationRepository filmingLocationRepository) {
+        this.filmingLocationRepository = filmingLocationRepository;
+    }
+
+    public List<FilmingLocation> getAllFilmingLocations(){
+        return filmingLocationRepository.findAll();
+    }
+
+    @Transactional
+    public FilmingLocation saveFilmingLocation(FilmingLocation filmingLocation){
+        return filmingLocationRepository.save(filmingLocation);
+    }
+
+    public LocationResponseDto toResponseDto(FilmingLocation filmingLocation){
+        LocationResponseDto dto = new LocationResponseDto();
+
+        dto.setId(filmingLocation.getId());
+        dto.setLocationName(filmingLocation.getLocationName());
+        dto.setAddress(filmingLocation.getAddress());
+        dto.setCoordinates(filmingLocation.getCoordinates());
+        dto.setLocationUrl(filmingLocation.getLocationUrl());
+        dto.setConstructionYear(filmingLocation.getConstructionYear());
+        dto.setAvailability(filmingLocation.getAvailability());
+        dto.setPermitScore(filmingLocation.getPermitScore());
+        dto.setUtilityConnection(filmingLocation.getUtilityConnection());
+        dto.setSmoking(filmingLocation.getSmoking());
+        dto.setAesthetics(filmingLocation.getAesthetics().getName());
+        dto.setBuildingType(filmingLocation.getBuildingType().getName());
+
+        return dto;
+    }
+
+}
