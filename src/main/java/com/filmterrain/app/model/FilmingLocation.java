@@ -31,6 +31,9 @@ public class FilmingLocation {
     @Column(name = "coordinates", nullable = false)
     private String coordinates;
 
+    @Column(name = "location_url", nullable = false)
+    private String locationUrl;
+
     @Column(name = "construction_year")
     private Integer constructionYear;
 
