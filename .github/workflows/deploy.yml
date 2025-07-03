@@ -25,12 +25,12 @@ jobs:
       - name: Build and Push Container
         run: |
           gcloud builds submit \
-            --tag europe-west4-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/my-repo/my-app
+            --tag europe-west4-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/filmterrain-artifacts/filmterrain:latest
 
       - name: Deploy to Cloud Run
         run: |
           gcloud run deploy my-app \
-            --image us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/my-repo/my-app \
+            --image us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/filmterrain-artifacts/filmterrain:latest \
             --max-instances=1 \
             --min-instances=1 \
             --update-env-vars SPRING_DATASOURCE_URL=jdbc:postgresql://34.141.140.97:5432/filmterrain,\
