@@ -29,15 +29,11 @@ jobs:
 
       - name: Deploy to Cloud Run
         run: |
-          gcloud run deploy my-app \
+          gcloud run deploy filmterrain-app \
             --image us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/filmterrain-artifacts/filmterrain:latest \
             --max-instances=1 \
             --min-instances=1 \
-            --update-env-vars SPRING_DATASOURCE_URL=jdbc:postgresql://34.141.140.97:5432/filmterrain,\
-            SPRING_DATASOURCE_USERNAME=${{ secrets.DATASOURCE_USERNAME }},\
-            SPRING_DATASOURCE_PASSWORD=${{ secrets.DATASOURCE_PASSWORD }},\
-            SPRING_SECURITY_USER_NAME=${{ secrets.SECURITY_USER_NAME }},\
-            SPRING_SECURITY_USER_PASSWORD=${{ secrets.SECURITY_USER_PASSWORD }} \
+            --update-env-vars "SPRING_DATASOURCE_URL=jdbc:postgresql://34.141.140.97:5432/filmterrain,SPRING_DATASOURCE_USERNAME=${{ secrets.DATASOURCE_USERNAME }},SPRING_DATASOURCE_PASSWORD=${{ secrets.DATASOURCE_PASSWORD }},SPRING_SECURITY_USER_NAME=${{ secrets.SECURITY_USER_NAME }},SPRING_SECURITY_USER_PASSWORD=${{ secrets.SECURITY_USER_PASSWORD }}" \
             --platform managed \
             --region ${{ secrets.GCP_REGION }} \
             --allow-unauthenticated
