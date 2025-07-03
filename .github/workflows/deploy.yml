@@ -1,0 +1,40 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT }}
+          service_account_key: ${{ secrets.GCP_SA_KEY }}
+          export_default_credentials: true
+
+      - name: Build and Push Container
+        run: |
+          gcloud builds submit \
+            --tag europe-west4-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/my-repo/my-app
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy my-app \
+            --image us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/my-repo/my-app \
+            --max-instances=1 \
+            --min-instances=1 \
+            --update-env-vars SPRING_DATASOURCE_URL=jdbc:postgresql://34.141.140.97:5432/filmterrain,\
+            SPRING_DATASOURCE_USERNAME=${{ secrets.DATASOURCE_USERNAME }},\
+            SPRING_DATASOURCE_PASSWORD=${{ secrets.DATASOURCE_PASSWORD }},\
+            SPRING_SECURITY_USER_NAME=${{ secrets.SECURITY_USER_NAME }},\
+            SPRING_SECURITY_USER_PASSWORD=${{ secrets.SECURITY_USER_PASSWORD }} \
+            --platform managed \
+            --region ${{ secrets.GCP_REGION }} \
+            --allow-unauthenticated
