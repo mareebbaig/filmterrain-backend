@@ -6,7 +6,7 @@ A Spring Boot application backed by a PostgreSQL database. This project uses Doc
 
 ## Running the App Locally
 
-### 1. Build the JAR File
+### 1. Build the JAR File (Not required anymore, docker includes build)
 
 Use the included Maven wrapper to package your Spring Boot application:
 
