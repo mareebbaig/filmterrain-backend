@@ -31,21 +31,8 @@ public class User {
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    @ManyToMany
-    @JoinTable(
-            name = "user_filming",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "filming_location_id")
-    )
-    private List<FilmingLocation> filmingLocations;
-
-    @ManyToMany
-    @JoinTable(
-            name = "user_infrastructure",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "infrastructure_id")
-    )
-    private List<Infrastructure> infrastructures;
+    @OneToMany(mappedBy = "user")
+    private List<Project> projects;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
