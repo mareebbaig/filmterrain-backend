@@ -28,8 +28,11 @@ public class FilmingLocation {
     @Column(name = "address", nullable = false)
     private String address;
 
-    @Column(name = "coordinates", nullable = false)
-    private String coordinates;
+    @Column(name = "lat")
+    private Double lat;
+
+    @Column(name = "lng")
+    private Double lng;
 
     @Column(name = "location_url", nullable = false)
     private String locationUrl;

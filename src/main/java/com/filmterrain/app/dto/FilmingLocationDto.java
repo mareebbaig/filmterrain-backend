@@ -15,7 +15,8 @@ public class FilmingLocationDto {
 
     private String locationName;
     private String address;
-    private String coordinates;
+    private Double lat;
+    private Double lng;
     private String locationUrl;
     private Integer constructionYear;
     private String availability;

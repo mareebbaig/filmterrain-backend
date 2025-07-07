@@ -35,7 +35,7 @@ public class LocationFacade {
 
         for(FilmingLocation filmingLocation : filmingLocations){
             LocationResponseDto locationResponseDto = filmingLocationService.toResponseDto(filmingLocation);
-            List<ImageResponseDto> responseImages = getImagesResponseDto(filmingLocation.getLocationImages());
+            List<String> responseImages = getImagesResponseDto(filmingLocation.getLocationImages());
             locationResponseDto.setImages(responseImages);
             locationResponseDtoArrayList.add(locationResponseDto);
         }
@@ -53,7 +53,7 @@ public class LocationFacade {
         FilmingLocation savedLocation = filmingLocationService.saveFilmingLocation(filmingLocation);
 
         List<LocationImage> locationImages =  locationImageService.saveImagesForLocation(savedLocation, filmingLocationDto.getImageDtoList());
-        List<ImageResponseDto> responseImages = getImagesResponseDto(locationImages);
+        List<String> responseImages = getImagesResponseDto(locationImages);
 
         LocationResponseDto dto = filmingLocationService.toResponseDto(savedLocation);
         dto.setImages(responseImages);
@@ -65,7 +65,8 @@ public class LocationFacade {
         FilmingLocation filmingLocation = new FilmingLocation();
         filmingLocation.setLocationName(filmingLocationDto.getLocationName());
         filmingLocation.setAddress(filmingLocationDto.getAddress());
-        filmingLocation.setCoordinates(filmingLocationDto.getCoordinates());
+        filmingLocation.setLat(filmingLocationDto.getLat());
+        filmingLocation.setLng(filmingLocationDto.getLng());
         filmingLocation.setLocationUrl(filmingLocationDto.getLocationUrl());
         filmingLocation.setConstructionYear(filmingLocationDto.getConstructionYear());
         filmingLocation.setAvailability(filmingLocationDto.getAvailability());
@@ -77,9 +78,9 @@ public class LocationFacade {
         return filmingLocation;
     }
 
-    private List<ImageResponseDto> getImagesResponseDto(List<LocationImage> locationImages){
+    private List<String> getImagesResponseDto(List<LocationImage> locationImages){
         return locationImages.stream()
-                .map(locationImageService::toResponseDto)
+                .map(LocationImage::getImageUrl)
                 .toList();
     }
 

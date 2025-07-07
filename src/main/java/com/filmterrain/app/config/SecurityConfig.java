@@ -13,6 +13,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)  // Disables CSRF (safe for API clients)
+                .cors(cors -> {})
                 .authorizeHttpRequests(auth -> auth
                         .anyRequest().authenticated()
                 )

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/v1/filming-location")
+@RequestMapping("/v1/filming-locations")
 public class FilmingLocationController {
 
     private final LocationFacade locationFacade;
