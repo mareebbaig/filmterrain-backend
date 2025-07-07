@@ -16,7 +16,8 @@ public class LocationResponseDto {
     private Long id;
     private String locationName;
     private String address;
-    private String coordinates;
+    private Double lat;
+    private Double lng;
     private String locationUrl;
     private Integer constructionYear;
     private String availability;
@@ -26,6 +27,6 @@ public class LocationResponseDto {
     private String aesthetics;
     private String buildingType;
     private List<TagDto> tags;
-    private List<ImageResponseDto> images;
+    private List<String> images;
 
 }

@@ -32,7 +32,8 @@ public class FilmingLocationService {
         dto.setId(filmingLocation.getId());
         dto.setLocationName(filmingLocation.getLocationName());
         dto.setAddress(filmingLocation.getAddress());
-        dto.setCoordinates(filmingLocation.getCoordinates());
+        dto.setLat(filmingLocation.getLat());
+        dto.setLng(filmingLocation.getLng());
         dto.setLocationUrl(filmingLocation.getLocationUrl());
         dto.setConstructionYear(filmingLocation.getConstructionYear());
         dto.setAvailability(filmingLocation.getAvailability());
