@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -53,7 +54,7 @@ public class FilmingLocation {
     private Boolean smoking;
 
     @ManyToMany(mappedBy = "filmingLocations")
-    private List<User> users;
+    private List<Project> projects = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "aesthetics_id")
