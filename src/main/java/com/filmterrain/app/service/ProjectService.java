@@ -49,6 +49,7 @@ public class ProjectService {
         responseDto.setDescription(project.getDescription());
         responseDto.setCreatedAt(project.getCreatedAt());
         responseDto.setUpdatedAt(project.getUpdatedAt());
+        responseDto.setType(project.getType());
 
         // Convert User entity to UserResponseDto
         if (project.getUser() != null) {
@@ -103,6 +104,7 @@ public class ProjectService {
         }
 
         Project project = getProject(projectDto);
+        System.out.println("Creating project: " + project.getType());
 
         return toResponseDto(projectRepository.save(project));
     }
@@ -112,10 +114,11 @@ public class ProjectService {
             Project project = new Project();
             User user = userService.getUserById(projectDto.getUserId());
 
-            project.setProjectName(projectDto.getProjectName());
-            project.setDescription(projectDto.getDescription());
-            project.setUser(user);
-            return project;
+        project.setProjectName(projectDto.getProjectName());
+        project.setDescription(projectDto.getDescription());
+        project.setUser(user);
+        project.setType(projectDto.getType());
+        return project;
         } catch (Exception e) {
             throw new RuntimeException("Failed to create project: " + e.getMessage(), e);
         }

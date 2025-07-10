@@ -29,7 +29,7 @@ public class Project {
     @Column(name = "description", nullable = false)
     private String description;
     
-    @Column(name = "type", nullable = false)
+    @Column(name = "type")
     private String type;
 
     @ManyToOne
