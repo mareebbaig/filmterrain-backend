@@ -14,4 +14,6 @@ public class ProjectDto {
     private String description;
 
     private Long userId;
+
+    private String type;
 }

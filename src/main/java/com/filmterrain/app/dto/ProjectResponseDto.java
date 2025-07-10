@@ -14,7 +14,10 @@ public class ProjectResponseDto {
     private Long id;
     private String projectName;
     private String description;
+    private String type;
     private UserResponseDto user;
+    private LocationResponseDto filmingLocation;
+    // private InfrastructureResponseDto infrastructure; need to define this DTO if needed
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

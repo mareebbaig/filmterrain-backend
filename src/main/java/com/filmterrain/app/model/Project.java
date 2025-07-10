@@ -28,6 +28,9 @@ public class Project {
 
     @Column(name = "description", nullable = false)
     private String description;
+    
+    @Column(name = "type", nullable = false)
+    private String type;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
