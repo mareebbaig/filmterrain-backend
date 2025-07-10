@@ -31,6 +31,7 @@ public class SecurityConfig {
                 // URL authorization
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/api/swagger-ui/**").permitAll()
                         .anyRequest().authenticated())
 
                 // stateless session (no HTTP session)
