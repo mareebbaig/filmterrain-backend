@@ -27,6 +27,15 @@ public class Infrastructure {
     @Column(name = "address", nullable = false)
     private String address;
 
+    @Column(name = "lat")
+    private Double lat;
+
+    @Column(name = "lng")
+    private Double lng;
+
+    @Column(name = "location_url")
+    private String locationUrl;
+
     @ManyToOne
     @JoinColumn(name = "infrastructure_type_id")
     private InfrastructureType infrastructureType;
