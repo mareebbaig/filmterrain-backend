@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -16,7 +17,7 @@ public class ProjectResponseDto {
     private String description;
     private String type;
     private UserResponseDto user;
-    private LocationResponseDto filmingLocation;
+    private List<LocationResponseDto> favouriteFilmLocations;
     // private InfrastructureResponseDto infrastructure; need to define this DTO if needed
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

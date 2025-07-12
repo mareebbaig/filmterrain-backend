@@ -5,7 +5,10 @@ import com.filmterrain.app.dto.UserDto;
 import com.filmterrain.app.model.User;
 import com.filmterrain.app.repository.UserRepository;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -27,13 +30,23 @@ public class AuthenticationService {
     }
 
     public User authenticate(LoginRequest loginRequest) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        loginRequest.getEmail(),
-                        loginRequest.getPassword()));
+
+        try {
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            loginRequest.getEmail(),
+                            loginRequest.getPassword()));
+        } catch (BadCredentialsException e) {
+            System.err.println("Authentication failed for user: " + loginRequest.getEmail() + " - Invalid credentials");
+            throw new BadCredentialsException("Invalid email or password");
+        } catch (AuthenticationException e) {
+            System.err.println("Authentication failed for user: " + loginRequest.getEmail() + " - " + e.getMessage());
+            throw new BadCredentialsException("Authentication failed: " + e.getMessage());
+        }
 
         return userRepository.findByEmail(loginRequest.getEmail())
-                .orElseThrow();
+                .orElseThrow(
+                        () -> new UsernameNotFoundException("User not found with email: " + loginRequest.getEmail()));
     }
 
     public User signup(UserDto userDto) {
