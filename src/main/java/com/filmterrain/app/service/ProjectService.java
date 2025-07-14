@@ -92,6 +92,10 @@ public class ProjectService {
         return projectRepository.findByUserId(userId);
     }
 
+    public Project getProjectById(Long projectId) {
+        return projectRepository.findById(projectId).orElseThrow(() -> new RuntimeException("Project not found with id: " + projectId));
+    }
+
     public List<ProjectResponseDto> getProjectsByUserIdAsDto(Long userId) {
         List<Project> projects = getProjectsByUserId(userId);
         return toResponseDtoList(projects);

@@ -28,5 +28,5 @@ public class LocationResponseDto {
     private String buildingType;
     private List<TagDto> tags;
     private List<String> images;
-
+    private Double rating;
 }
