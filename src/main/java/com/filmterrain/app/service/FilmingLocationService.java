@@ -2,6 +2,7 @@ package com.filmterrain.app.service;
 
 import com.filmterrain.app.dto.LocationResponseDto;
 import com.filmterrain.app.model.FilmingLocation;
+import com.filmterrain.app.model.LocationImage;
 import com.filmterrain.app.repository.FilmingLocationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +28,24 @@ public class FilmingLocationService {
     }
 
     public LocationResponseDto toResponseDto(FilmingLocation filmingLocation){
+        LocationResponseDto dto = toDto(filmingLocation);
+
+        return dto;
+    }
+
+    public LocationResponseDto toResponseDto(FilmingLocation filmingLocation, List<LocationImage> images){
+        LocationResponseDto dto = toDto(filmingLocation);
+
+        if (images != null && !images.isEmpty()){
+            dto.setImages(images.stream()
+                    .map(LocationImage::getImageUrl)
+                    .toList());
+        }
+
+        return dto;
+    }
+
+    private LocationResponseDto toDto(FilmingLocation filmingLocation){
         LocationResponseDto dto = new LocationResponseDto();
 
         dto.setId(filmingLocation.getId());

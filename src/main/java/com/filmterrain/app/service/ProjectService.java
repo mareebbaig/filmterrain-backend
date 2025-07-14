@@ -65,7 +65,7 @@ public class ProjectService {
 
         if (project.getFilmingLocations() != null && !project.getFilmingLocations().isEmpty()) {
             List<LocationResponseDto> locationDtos = project.getFilmingLocations().stream()
-                    .map(loc -> filmingLocationService.toResponseDto(loc))
+                    .map(loc -> filmingLocationService.toResponseDto(loc, loc.getLocationImages()))
                     .collect(Collectors.toList());
             responseDto.setFavouriteFilmLocations(locationDtos);
         }
