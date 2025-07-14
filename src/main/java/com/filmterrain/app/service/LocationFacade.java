@@ -21,12 +21,16 @@ public class LocationFacade {
     private final AestheticsService aestheticsService;
     private final BuildingTypeService buildingTypeService;
     private final LocationImageService locationImageService;
+    private final UserRatingsService userRatingsService;
 
-    public LocationFacade(FilmingLocationService filmingLocationService, AestheticsService aestheticsService, BuildingTypeService buildingTypeService, LocationImageService locationImageService) {
+    public LocationFacade(FilmingLocationService filmingLocationService, AestheticsService aestheticsService, 
+                         BuildingTypeService buildingTypeService, LocationImageService locationImageService,
+                         UserRatingsService userRatingsService) {
         this.filmingLocationService = filmingLocationService;
         this.aestheticsService = aestheticsService;
         this.buildingTypeService = buildingTypeService;
         this.locationImageService = locationImageService;
+        this.userRatingsService = userRatingsService;
     }
 
     public List<LocationResponseDto> getAllFilmingLocations(){
@@ -37,6 +41,11 @@ public class LocationFacade {
             LocationResponseDto locationResponseDto = filmingLocationService.toResponseDto(filmingLocation);
             List<String> responseImages = getImagesResponseDto(filmingLocation.getLocationImages());
             locationResponseDto.setImages(responseImages);
+            
+            // Add average rating
+            Double averageRating = userRatingsService.getAverageRatingForLocation(filmingLocation.getId());
+            locationResponseDto.setRating(averageRating != null ? averageRating : 0.0);
+            
             locationResponseDtoArrayList.add(locationResponseDto);
         }
 

@@ -22,6 +22,11 @@ public class FilmingLocationService {
         return filmingLocationRepository.findAll();
     }
 
+    public FilmingLocation getFilmingLocationById(Long id) {
+        return filmingLocationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Filming location not found with id: " + id));
+    }
+
     @Transactional
     public FilmingLocation saveFilmingLocation(FilmingLocation filmingLocation){
         return filmingLocationRepository.save(filmingLocation);

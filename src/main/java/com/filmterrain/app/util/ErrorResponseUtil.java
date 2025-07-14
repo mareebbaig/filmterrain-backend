@@ -66,8 +66,8 @@ public class ErrorResponseUtil {
     /**
      * Handles not found exceptions
      */
-    public static ResponseEntity<Map<String, Object>> handleNotFoundException(String resource, String identifier) {
-        System.err.println(resource + " not found: " + identifier);
+    public static ResponseEntity<Map<String, Object>> handleNotFoundException(String resource) {
+        // System.err.println(resource + " not found: " + identifier);
         
         Map<String, Object> errorResponse = createErrorResponse(
             "Resource not found", 
